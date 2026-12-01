@@ -241,7 +241,8 @@ test('comments on a stretch of text: anchor, find after edits, detach, edit, res
   await item.getByLabel('Edit your comment').fill('Check this word, again');
   await item.getByRole('button', { name: 'Save comment' }).click();
   const edited = comments.getByRole('listitem').filter({ hasText: 'Check this word, again' });
-  await expect(edited).toBeVisible();
+  // While the edit is saving, the item still holds the edit box, whose text matches too: wait for the saved comment (its Edit button is back).
+  await expect(edited.getByRole('button', { name: 'Edit' })).toBeVisible();
   await edited.getByRole('button', { name: 'Resolve' }).click();
   await expect(edited).toHaveCount(0);
   await page.getByLabel('Show resolved comments').check();
