@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { API, api } from '../api/client';
 import { useSession } from '../api/session.jsx';
@@ -98,8 +98,10 @@ export default function ImageTextPage({ data, reload }) {
   const pageUndo = useTextUndo(draft, setDraft, pageText, page?.id ?? null);
   const pendingRestore = useRef(null);
   // Which page `draft` belongs to: until the effect below has loaded a page's text, nothing is unsaved.
+  // A layout effect, so the box never shows one page's label over another page's text: typing that
+  // starts in that moment would land in front of the loaded text when it arrives.
   const [draftPage, setDraftPage] = useState(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const restore = pendingRestore.current;
     pendingRestore.current = null;
     setDraft(restore && restore.target.pageId === page?.id ? restore.content : page?.ocr_text ?? '');

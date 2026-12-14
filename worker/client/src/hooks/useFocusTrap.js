@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -6,13 +6,18 @@ const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select
  * Modal dialog focus: move focus into the dialog when it opens, keep Tab and
  * Shift+Tab inside it, close on Escape, and give focus back to the control
  * that opened it when it closes.
+ *
+ * A layout effect, like the shortcut keys (useShortcuts.jsx): focus and the
+ * Escape handler are in place from the dialog's first paint. With a passive
+ * effect there is a moment after the dialog shows (for example when its data
+ * arrives) when focus is outside it and Escape or Tab does nothing.
  */
 export default function useFocusTrap(containerRef, isOpen, onClose) {
   const previousFocusRef = useRef(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen || !containerRef.current) return undefined;
     previousFocusRef.current = document.activeElement;
     const container = containerRef.current;
