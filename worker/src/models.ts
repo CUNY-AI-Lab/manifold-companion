@@ -105,15 +105,15 @@ export interface ModelPolicy {
 export const BUILTIN_POLICY: ModelPolicy = Object.freeze({
   order: {
     ocr: ["qwen3-vl-235b-a22b-instruct", "magistral-small-2509"],
-    html_page: ["deepseek-v4.1-flash-1017", "mistral-large-3-675b-instruct", "qwen3.8-27b", "gemma-4-26b-a4b-it"],
-    html_math: ["magistral-small-2509", "deepseek-v4.1-flash-1017", "qwen3.8-27b"],
-    text: ["deepseek-v4.1-flash-1017", "gpt-oss-120b", "mistral-large-3-675b-instruct"],
+    html_page: ["deepseek-v4.1-flash-1214", "mistral-large-3-675b-instruct", "qwen3.8-27b", "gemma-4-26b-a4b-it"],
+    html_math: ["magistral-small-2509", "deepseek-v4.1-flash-1214", "qwen3.8-27b"],
+    text: ["deepseek-v4.1-flash-1214", "gpt-oss-120b", "mistral-large-3-675b-instruct"],
   },
   ocrOffered: ["qwen3-vl-235b-a22b-instruct", "magistral-small-2509"],
-  mathOffered: ["magistral-small-2509", "deepseek-v4.1-flash-1017", "qwen3.8-27b"],
+  mathOffered: ["magistral-small-2509", "deepseek-v4.1-flash-1214", "qwen3.8-27b"],
   hidden: ["kimi-*"],
   mathHidden: ["gemma-*", "kimi-*"],
-  mathThinkingOff: ["deepseek-v4.1-flash-1017"],
+  mathThinkingOff: ["deepseek-v4.1-flash-1214"],
 }) as ModelPolicy;
 
 const MODEL_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}\*?$/;

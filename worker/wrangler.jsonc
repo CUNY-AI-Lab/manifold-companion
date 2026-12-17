@@ -61,15 +61,15 @@
     // OCR (image to Markdown): only Qwen3-VL (default) and Magistral Small for pages with math (owner, 2026-11-17).
     "OCR_MODELS_OFFERED": "qwen3-vl-235b-a22b-instruct,magistral-small-2509",
     // Page->HTML: DeepSeek Flash 100% at ~5-6 s/page.
-    "MODEL_ORDER_VISION": "deepseek-v4.1-flash-1017,mistral-large-3-675b-instruct,qwen3.8-27b,gemma-4-26b-a4b-it",
+    "MODEL_ORDER_VISION": "deepseek-v4.1-flash-1214,mistral-large-3-675b-instruct,qwen3.8-27b,gemma-4-26b-a4b-it",
     // Math/tables: Magistral Small 6/6 pages, ~11 s median, cheapest that passed; DeepSeek 5/6; Qwen 3.8 5/6 (~63 s).
-    "MODEL_ORDER_MATH": "magistral-small-2509,deepseek-v4.1-flash-1017,qwen3.8-27b",
-    "MATH_MODELS_OFFERED": "magistral-small-2509,deepseek-v4.1-flash-1017,qwen3.8-27b",
-    "MODEL_ORDER_TEXT": "deepseek-v4.1-flash-1017,gpt-oss-120b,mistral-large-3-675b-instruct",
+    "MODEL_ORDER_MATH": "magistral-small-2509,deepseek-v4.1-flash-1214,qwen3.8-27b",
+    "MATH_MODELS_OFFERED": "magistral-small-2509,deepseek-v4.1-flash-1214,qwen3.8-27b",
+    "MODEL_ORDER_TEXT": "deepseek-v4.1-flash-1214,gpt-oss-120b,mistral-large-3-675b-instruct",
     // Owner: Kimi is overkill (never offered by default); Gemma not for maths (1/6, 4 deadline hits).
     "MODELS_HIDDEN": "kimi-*",
     "MATH_MODELS_HIDDEN": "gemma-*,kimi-*",
     // DeepSeek reasoned through the whole 14,000-token budget on the tables page with thinking on.
-    "MATH_THINKING_OFF": "deepseek-v4.1-flash-1017"
+    "MATH_THINKING_OFF": "deepseek-v4.1-flash-1214"
   }
 }
