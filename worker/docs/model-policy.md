@@ -6,10 +6,10 @@ Decided 2026-11-10 by the owner from a live evaluation the same day. Code: `src/
 
 | Task | Default | Menu shown | Notes |
 |---|---|---|---|
-| OCR (image to Markdown) | `deepseek-v4.1-flash-1017` | every vision model, measured ones first (DeepSeek, Mistral Large 3, Qwen 3.8, Gemma 4), then catalog order | thinking off (switches sent) |
-| PDF page to HTML | `deepseek-v4.1-flash-1017` | as OCR | thinking off |
+| OCR (image to Markdown) | `deepseek-v4.1-flash-1214` | every vision model, measured ones first (DeepSeek, Mistral Large 3, Qwen 3.8, Gemma 4), then catalog order | thinking off (switches sent) |
+| PDF page to HTML | `deepseek-v4.1-flash-1214` | as OCR | thinking off |
 | Math / tables page | `magistral-small-2509` (DeepSeek Flash second) | **only** Magistral Small, DeepSeek Flash, Qwen 3.8 (the models that passed) | Magistral thinks; DeepSeek gets the thinking-off switches on this path too |
-| Summary, translation, formula repair | `deepseek-v4.1-flash-1017` | every text model, DeepSeek, gpt-oss-120b, Mistral Large 3 first | thinking off |
+| Summary, translation, formula repair | `deepseek-v4.1-flash-1214` | every text model, DeepSeek, gpt-oss-120b, Mistral Large 3 first | thinking off |
 
 Never offered in any menu or chosen as a default: Kimi (`kimi-*`, the owner's call: overkill for this work). Never offered for math: Gemma (`gemma-*`). Both remain reachable by typing the model id ("Another model (type its id)" in the picker). A typed id is checked against the task's capability menu (vision for page tasks, vision plus reasoning for math when the catalog has any) before any spend, so a typo or a model without vision gets `400 model_not_allowed`.
 
@@ -38,6 +38,8 @@ All lists are comma-separated model ids; a trailing `*` matches a prefix. An uns
 Edit `wrangler.jsonc` and redeploy, or set the var in the dashboard. Keep `BUILTIN_POLICY` in `src/models.ts` in step when the evidence changes, and add the new run below.
 
 ## Evidence (live run, 2026-11-10)
+
+The DeepSeek default moved from 1017 to 1214 on 2026-12-17. The runs below used 1017; 1214 has not been measured on these pages.
 
 82 calls through the real Gateway with the Worker's own request builders, parsers, deadlines and sanitizer (`scripts/live-eval.mjs`, section 6.4 of HANDOFF). Pages from the precalculus textbook: Chapter 7 identities (pp. 2, 7, 8, 15) and Chapter 1 (p. 19, twelve In/Out tables; p. 35, piecewise graphs and cases). Standard pages at 144 dpi, math pages at 216 dpi, JPEG q88. Spend 248,608 µ$ estimated from catalog prices, 255,388 µ$ by the Gateway quota delta. "Math" counts formulas that KaTeX renders without error.
 
